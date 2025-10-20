@@ -32,43 +32,4 @@ This project is built with **ASP.NET Core MVC**, **Entity Framework Core**, and 
 | Bootstrap 5           | Frontend Responsiveness          |
 | Visual Studio 2022    | IDE                              |
 
----
-## 📁 Project Structure
-BirFikrimVar/
-│
-├── Controllers/
-│   ├── AccountController.cs         # Login, Register, Logout
-│   ├── PostController.cs            # CRUD, Like, Comment, MyPosts
-│
-├── Models/
-│   ├── User.cs                      # Users table
-│   ├── Post.cs                      # Posts table
-│   ├── Comment.cs                   # Comments table
-│   ├── Like.cs                      # Likes table
-│
-├── Data/
-│   └── ApplicationDbContext.cs      # EF Core DbContext (tables + relations)
-│
-├── Views/
-│   ├── Shared/
-│   │   └── _Layout.cshtml
-│   ├── Account/
-│   │   ├── Login.cshtml
-│   │   └── Register.cshtml
-│   └── Post/
-│       ├── Index.cshtml
-│       ├── Create.cshtml
-│       ├── Edit.cshtml
-│       ├── Details.cshtml
-│       └── MyPosts.cshtml
-│
-├── wwwroot/                         # CSS, JS, Bootstrap, images
-│   ├── css/
-│   ├── js/
-│   └── lib/
-│
-├── appsettings.json                 # Database connection
-├── Program.cs
-└── README.md
-
 
