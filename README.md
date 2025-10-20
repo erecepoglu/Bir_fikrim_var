@@ -1,5 +1,4 @@
-# Create README.md file
-content = """# 🚀 BirFikrimVar – Idea Sharing Web Application
+🚀 BirFikrimVar – Idea Sharing Web Application
 
 **BirFikrimVar** (Turkish for *“I Have an Idea”*) is a web platform that allows users to share ideas as posts. Users can register, log in, create public or private posts, like other posts, comment, and manage their content.  
 This project is built with **ASP.NET Core MVC**, **Entity Framework Core**, and **SQL Server** following the MVC architecture.
@@ -34,29 +33,42 @@ This project is built with **ASP.NET Core MVC**, **Entity Framework Core**, and 
 | Visual Studio 2022    | IDE                              |
 
 ---
-
 ## 📁 Project Structure
 BirFikrimVar/
 │
 ├── Controllers/
-│ ├── AccountController.cs # Login, Register, Logout
-│ ├── PostController.cs # CRUD, Like, Comment, MyPosts
+│   ├── AccountController.cs         # Login, Register, Logout
+│   ├── PostController.cs            # CRUD, Like, Comment, MyPosts
 │
 ├── Models/
-│ ├── User.cs # Users table
-│ ├── Post.cs # Posts table
-│ ├── Comment.cs # Comments table
-│ ├── Like.cs # Likes table
+│   ├── User.cs                      # Users table
+│   ├── Post.cs                      # Posts table
+│   ├── Comment.cs                   # Comments table
+│   ├── Like.cs                      # Likes table
 │
 ├── Data/
-│ ├── ApplicationDbContext.cs # EF Core DbContext (tables + relations)
+│   └── ApplicationDbContext.cs      # EF Core DbContext (tables + relations)
 │
 ├── Views/
-│ ├── Shared/ (_Layout.cshtml)
-│ ├── Account/ (Login.cshtml, Register.cshtml)
-│ ├── Post/ (Index, Create, Edit, Details, MyPosts)
+│   ├── Shared/
+│   │   └── _Layout.cshtml
+│   ├── Account/
+│   │   ├── Login.cshtml
+│   │   └── Register.cshtml
+│   └── Post/
+│       ├── Index.cshtml
+│       ├── Create.cshtml
+│       ├── Edit.cshtml
+│       ├── Details.cshtml
+│       └── MyPosts.cshtml
 │
-├── wwwroot/ # CSS, JS, Bootstrap, images
-├── appsettings.json # Database connection
+├── wwwroot/                         # CSS, JS, Bootstrap, images
+│   ├── css/
+│   ├── js/
+│   └── lib/
+│
+├── appsettings.json                 # Database connection
 ├── Program.cs
 └── README.md
+
+
