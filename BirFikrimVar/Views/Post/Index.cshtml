@@ -1,0 +1,65 @@
+﻿@model IEnumerable<BirFikrimVar.Models.Post>
+@using BirFikrimVar.Controllers
+
+@{
+    ViewData["Title"] = "All Posts";
+}
+
+<h2>All Posts</h2>
+
+
+<form method="get" class="mb-3">
+    <input type="text" name="search" class="form-control"
+           placeholder="Search..." value="@Context.Request.Query["search"]" />
+</form>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Visibility</th>
+            <th>Date</th>
+            <th>Likes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var post in Model)
+        {
+            <tr>
+                <td>@post.Title</td>
+                <td>@post.User?.Name</td>
+                <td>
+                    <span class="badge @(post.IsPublic ? "bg-success" : "bg-secondary")">
+                        @(post.IsPublic ? "Public" : "Private")
+                    </span>
+                </td>
+                <td>@post.DateCreated.ToString("g")</td>
+                <td>@(post.Likes?.Count ?? 0)</td>
+
+                <td>
+                    <a href="/Post/Details/@post.Id" class="btn btn-sm btn-primary">Details</a>
+
+                    @if (AccountController.CurrentUser != null && post.UserId == AccountController.CurrentUser.Id)
+                    {
+                        <a href="/Post/Edit/@post.Id" class="btn btn-sm btn-warning">Edit</a>
+
+                        <form method="post" asp-action="Delete" style="display:inline;"
+                              onsubmit="return confirm('Are you sure?');">
+                            <input type="hidden" name="id" value="@post.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/Post/Create" class="btn btn-success">+ Create New Post</a>
